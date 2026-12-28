@@ -1,0 +1,12 @@
+{
+  "name": "teamsilver-windowbridge-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Windows accessibility tools for assistants that share a desktop.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {"node": ">=22"},
+  "os": ["win32"],
+  "cpu": ["x64"],
+  "scripts": {"build": "node build.cjs", "test": "node test/run.cjs"},
+  "repository": {"type": "git", "url": "git+https://github.com/lither090/windowbridge-mcp.git"}
+}

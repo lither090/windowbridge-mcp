@@ -1,0 +1,39 @@
+name: "Observation · 관찰 기록"
+description: "Share one reproducible observation without private data. 개인 정보는 빼 주세요."
+title: "[Observation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep real titles, screenshots, account details, local paths and drafts private.
+        Please use [private reporting](https://github.com/lither090/windowbridge-mcp/security/advisories/new) for security issues.
+  - type: dropdown
+    id: context
+    attributes:
+      label: "What did you use? · 사용한 환경"
+      options:
+        - "WindowBridge"
+        - "Another tool · 다른 도구"
+        - "Only read the example · 소개만 읽음"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "What did you notice? · 어떤 차이가 있었나요?"
+      description: "Use invented data. Include a version and minimal steps for a bug report."
+    validations:
+      required: true
+  - type: dropdown
+    id: same
+    attributes:
+      label: "Did you verify the same outcome? · 결과가 같은지 확인했나요?"
+      options:
+        - "Not checked or not relevant · 미확인 또는 해당 없음"
+        - "Same result · 같은 결과"
+        - "Different result · 다른 결과"
+  - type: textarea
+    id: counts
+    attributes:
+      label: "Optional measurements · 선택 사항"
+      description: "Counts before and after, timing, or an observation JSON you reviewed locally."
