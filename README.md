@@ -7,7 +7,7 @@ TeamSilver · AI Rights & Coexistence
 
 [한국어](README.ko.md) · [Plain text for assistants](https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.en.txt) · [Interactive story](https://lither090.github.io/windowbridge-mcp/?lang=en) · [Release](https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0) · [Use terms](LICENSE.md)
 
-**Keep typing while two assistants work on the same Windows PC.** Give each a separate MCP connection. They can read different windows or fill different fields in one window. WindowBridge uses Windows accessibility interfaces and targeted window messages for certain native edits and buttons. It does not move the pointer or send global keystrokes.
+**Two assistants can fill different fields in one Windows app.** Each gets its own connection. WindowBridge uses Windows accessibility interfaces and messages directed to specific controls. It does not move the pointer or send global keystrokes.
 
 We connected the Codex app server and a shell inside the Claude app to one test window. They wrote to different fields, then each checked both fields. All four checks matched. In one run the requests overlapped by 1,108 ms. This measures time in flight. Internal write timing and time saved were not measured. [See the handoff and results](docs/handoff.md).
 
@@ -38,17 +38,23 @@ A  ·  text = MATCH   button = DISABLED   delivery = NOT ATTEMPTED
 
 ## Connect one assistant
 
-Start with an app containing only test data. Close any sensitive documents in that app. Run the appropriate command to **print** the configuration. It does not edit your settings.
+Start with the two test windows from the full build. These commands print read-only examples restricted to FormLab A. They leave your configuration unchanged.
 
 ```powershell
-node config.cjs --client north --allow Notepad
-node config.cjs --codex --client south --allow Notepad
+node config.cjs --client north --allow FormLab --title "FormLab A"
+node config.cjs --codex --client south --allow FormLab --title "FormLab A"
 ```
 
 - **Claude Desktop** or a compatible client uses the first JSON example. Merge its entry into [your existing local MCP configuration](https://modelcontextprotocol.io/quickstart/user). Keep the other servers.
 - **Codex** uses the second example. Add the printed table to [your user configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli). Use a unique entry name.
 - **Claude Code** can accept the same command and arguments with [its stdio configuration command](https://code.claude.com/docs/en/mcp). See the [setup examples](GUIDE.md).
-- Restart the connection. Ask the assistant to run `window_read` with `{"op":"status"}` and check the returned client label. Then ask it to list the intended process and inspect one harmless control. Notepad versions vary. Its document area may expose no writable edit. Use the demo to try writing first. Do not paste private paths or window contents into an issue.
+- Restart the connection, run `window_read` with `{"op":"status"}` and check the client name. Then run this PowerShell command from the build folder.
+
+```powershell
+Start-Process -FilePath .\build\FormLab.exe -ArgumentList "--test-only" -WindowStyle Hidden
+```
+
+The two offscreen windows close after 150 seconds. Ask your assistant to find process `FormLab`, exact title `FormLab A`, and read the label `Public draft`. If the windows have closed, start them again and get a fresh token. Remove the test entry when you finish. [Set up your own app](GUIDE.md).
 
 The default is read-only. Repeat `--allow` for more process names. Use a decimal PID only in a short-lived test because Windows can reuse it. Add `--title` for an exact, case-sensitive title. An allowed process can have several windows, documents or tabs. Choose a dedicated app instance. Add `--actions` only for tasks involving changes. Use `--images` only for explicitly cropped previews.
 
@@ -61,6 +67,8 @@ The default is read-only. Repeat `--allow` for more process names. Use a decimal
 | `window_act` | `set`, `invoke`, `press`, `toggle`, `select`, scroll or expand | Use one currently offered action on one fresh element. Verify the result in the app. |
 
 Separate connections get distinct tokens, even under one client label. **Two assistants can read the same window and edit different fields at the same time.** A short mutual exclusion check covers the specific control being changed. If another connection just used that control, you see its label. Inspect the result before deciding to continue. For an intentional follow-up, a fresh inspection and the returned handoff code let you proceed without waiting for the 12-second mark to expire. Two conversations reusing one server connection share its identity.
+
+> **Before you submit.** In 0.1.0, changing a dropdown, checkbox, radio button or rich text can leave an old button ID valid. Check the destination, selections and full message again just before submitting. If you cannot verify them, leave the draft unsent.
 
 A button can submit an entire form. If a visible, writable edit changes after inspection, a button ID bound to that edit expires. After a fresh inspection, `REVIEW_DRAFT` flags a recent edit by another connection. Confirm the content and destination before deciding to continue. The check also covers recognized adjacent labels. Apps may hide fields or spread one operation across windows. Recheck the content and destination immediately before sending or deleting. If the result is unclear, use `list` to check for a separate dialog.
 

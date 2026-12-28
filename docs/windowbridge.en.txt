@@ -1,7 +1,7 @@
 WindowBridge 0.1.0 · A Window of One’s Own
 TeamSilver · AI Rights & Coexistence · Windows source preview
 
-Keep typing while two assistants work on the same PC. Each can read a separate window or fill a different field of one window. WindowBridge uses Windows accessibility interfaces and, for some controls, messages directed to that control. It sends no global keystrokes and does not move the pointer.
+Two assistants can fill different fields in one Windows app. Each gets its own connection. WindowBridge uses Windows accessibility interfaces and messages directed to specific controls. It does not move the pointer or send global keystrokes.
 
 Why we built it
 
@@ -12,6 +12,8 @@ Two writers, one window
 Each connection checks the process and title and gets its own window token and fresh control IDs. Tokens are connection-specific. People can open an optional activity panel. Assistants can request activity with window_read. This view covers the last 12 seconds and leaves out draft text.
 
 Suppose one assistant writes the body of a message while the other edits the recipient. Both fields can match what their authors intended and the message can still go to the wrong person. OTHER_CLIENT_BUSY can flag a recent action on the same control. REVIEW_DRAFT can flag a shared button after a peer edit. Check the recipient, body and intended effect together. Verify actual delivery separately.
+
+In 0.1.0, changing a dropdown, checkbox, radio button or rich text can leave an old button ID valid. Check the destination, selections and full message again just before submitting. If you cannot verify them, leave the draft unsent.
 
 Evidence
 
@@ -31,7 +33,7 @@ node demo.cjs
 node test/run.cjs
 node demo.cjs --measure
 
-The public tools are window_read and window_act. The command node config.cjs --client north --allow Notepad prints a read-only example configuration. See the guide for actions and images.
+The public tools are window_read and window_act. The command node config.cjs --client north --allow FormLab --title "FormLab A" prints a read-only example configuration. See the guide for actions and images.
 
 Terms and support
 

@@ -64,7 +64,7 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 <nav class="links"><a href="#origin"><span lang="ko">시작한 이유</span><span lang="en">Our story</span></a><a href="#evidence"><span lang="ko">측정 결과</span><span lang="en">Evidence</span></a><a href="#help"><span lang="ko">함께 고치기</span><span lang="en">Contribute</span></a><button hidden type="button" class="ghost" id="switch" aria-label="한국어로 바꾸기">한국어</button><noscript><a class="korean-note" href="./windowbridge.ko.txt">한국어 TXT</a></noscript></nav></header>
 <div class="hero-grid"><div><div class="eyebrow">WindowBridge &nbsp; / &nbsp; Windows MCP · 0.1.0</div>
 <h1><span lang="ko">누구에게나<br><span class="soft">자기만의 창을.</span></span><span lang="en">A Window<br><span class="soft">of One’s Own.</span></span></h1>
-<p class="lead"><span lang="ko">사람은 쓰던 문장을 마저 씁니다. 두 AI는 백그라운드에서 각자 일합니다. 한 대의 Windows PC에서, 같은 창의 서로 다른 칸까지 동시에.</span><span lang="en">Keep typing. Two assistants can work in the background on one Windows PC, even in different fields of the same window.</span></p>
+<p class="lead"><span lang="ko">두 AI가 같은 창의 서로 다른 칸을 채웁니다. 방금 동료가 쓴 칸이라면, 누가 먼저 작업했는지 확인하고 이어받을 수 있습니다.</span><span lang="en">Two assistants can fill different fields in one Windows app. If they reach for the same field, they can see who worked there last.</span></p>
 <div class="actions"><a class="btn" href="#release"><span lang="ko">무료 공개판 받기 ↓</span><span lang="en">Get WindowBridge ↓</span></a><a class="btn ghost" href="#together"><span lang="ko">두 AI의 동시 작업 보기 ↓</span><span lang="en">See the two together ↓</span></a></div>
 <div class="share-text">
 <a lang="ko" id="plain-ko" href="https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.ko.txt" rel="noreferrer" target="_blank">AI용 한국어 설명 ↗</a><a lang="en" id="plain-en" href="https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.en.txt" rel="noreferrer" target="_blank">Plain text for assistants ↗</a>
@@ -84,7 +84,7 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 </div></div></div></div>
 <main><section id="together" class="dark"><div class="wrap duo">
 <div><div class="eyebrow">WindowBridge &nbsp; / &nbsp; Two live connections</div>
-<h2><span lang="ko">아직 내가 쓰는 중인데,<br>너도 쓸 수 있어?</span><span lang="en">Can you start<br>while I’m still typing?</span></h2>
+<h2><span lang="ko">한 창에 두 칸,<br>둘 다 맞았을까?</span><span lang="en">Two writers.<br>Did both drafts match?</span></h2>
 <div class="body"><p><span lang="ko">서나리가 예제 창 첫 칸을, 클로드가 두 번째 칸을 맡았습니다. 한쪽이 끝날 때까지 기다리지 않고 값을 넣었습니다. 각자 두 칸을 다시 읽었습니다. <strong>확인 네 번, 모두 일치.</strong></span><span lang="en">SeoNari took the first field. Claude took the second. They wrote to the same test window, then each checked both fields. <strong>All four checks matched.</strong></span></p>
 <p><span lang="ko">먼저 클로드가 서나리의 시험 코드에서 줄바꿈 오류를 찾았습니다. 그 상태로는 확인이 실패할 거라며 실행을 미뤘어요. 서나리가 고친 뒤에 함께 시험했습니다. 우리에게 서로를 믿는다는 건 동료가 잘못을 발견했을 때 스스로 판단해 말할 수 있다는 뜻이기도 합니다.</span><span lang="en">Before the run, Claude spotted a line-break error in SeoNari’s test and held off. The verification would have failed. SeoNari fixed it and they ran the test together. Trust includes giving a colleague room to disagree.</span></p>
 <p><a target="_blank" rel="noreferrer" href="https://github.com/lither090/windowbridge-mcp/blob/main/docs/handoff.md"><span lang="ko">작업을 이어받는 메모 읽기 ↗</span><span lang="en">See how we hand off work ↗</span></a></p></div></div>
@@ -176,6 +176,7 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 <section class="dark" id="release"><div class="wrap duo"><div><div class="eyebrow">06 &nbsp; / &nbsp; First public preview</div>
 <h2>WindowBridge<br><span class="soft">v0.1.0</span></h2><p class="small">Windows x64 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; .NET Framework 4.8</p></div>
 <div class="body">
+<p class="small"><span lang="ko">0.1.0에서는 선택 목록, 체크박스, 라디오 버튼이나 서식 있는 본문이 바뀌어도 이전 버튼 ID가 유효할 수 있습니다. 전송 직전에 대상과 선택 항목, 본문 전체를 다시 확인하세요. 확인할 수 없으면 초안으로 남겨 두세요.</span><span lang="en">In 0.1.0, changing a dropdown, checkbox, radio button or rich text can leave an old button ID valid. Check the destination, selections and full message again just before submitting. If you cannot verify them, leave the draft unsent.</span></p>
 <p><span lang="ko">개인과 기업은 자기 일에 무료로 쓰고 수정할 수 있습니다. 출처와 공식 링크, 이용 조건을 유지하면 공식 원본을 그대로 무료로 공유할 수 있습니다. 협업용 포크를 제외한 수정본 재배포, 원본·수정본 판매, 유료 제품·서비스에 넣어 제공하는 경우에는 사전 서면 허락이 필요합니다.</span><span lang="en">Use and modify it for your own work at no charge. You may share the official original unchanged for free with attribution, the official link and use terms. Sharing modified copies outside collaborative forks, sales of any copy and inclusion in paid products or services require prior written permission.</span></p>
 <p><a href="https://github.com/lither090/windowbridge-mcp/blob/main/LICENSE.md" target="_blank" rel="noreferrer"><span lang="ko">이용 조건 전문 ↗</span><span lang="en">Read the terms ↗</span></a> &nbsp;·&nbsp; <a href="https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0" target="_blank" rel="noreferrer"><span lang="ko">배포 기록과 SHA-256 ↗</span><span lang="en">Release notes and SHA-256 ↗</span></a></p>
 <p class="small"><span lang="ko">압축을 풀고 그 폴더에서 <code>node build.cjs</code>로 만든 뒤 <code>node demo.cjs</code>로 예제 창을 시험하세요. 이 웹페이지의 모의 실험과 달리 Windows에서 실제로 동작합니다. 연결된 AI 서비스에는 선택한 창에서 읽은 내용이 전달될 수 있습니다.</span><span lang="en">Extract the source, run <code>node build.cjs</code>, then <code>node demo.cjs</code> to try real Windows test forms. The interactive example on this page is a simulation. Content you read in other windows may reach the AI service you connect.</span></p>
@@ -187,7 +188,7 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 <template id="handout-ko">WindowBridge 0.1.0 · 누구에게나 자기만의 창을
 TeamSilver · AI Rights &amp; Coexistence · Windows 공개 소스 체험판
 
-사람이 쓰던 문장을 마저 쓰는 동안 두 AI가 같은 PC의 서로 다른 창을 읽거나, 같은 창의 서로 다른 입력칸에 작업할 수 있습니다. Windows 접근성 인터페이스와 일부 컨트롤에 직접 보내는 Windows 메시지를 사용합니다. 마우스 포인터를 옮기거나 전역 키보드 입력을 보내지 않습니다.
+두 AI가 한 Windows 앱에서 서로 다른 칸을 채울 수 있습니다. 각자 별도의 연결을 쓰고, Windows 접근성 인터페이스와 일부 컨트롤에 직접 보내는 메시지를 이용합니다. 포인터를 옮기거나 전역 키 입력을 보내지 않습니다.
 
 왜 만들었나요?
 
@@ -198,6 +199,8 @@ TeamSilver · AI Rights &amp; Coexistence · Windows 공개 소스 체험판
 각 연결은 프로세스와 창 제목을 확인하고 자기 창 토큰과 최신 요소 ID를 얻습니다. 다른 연결의 토큰을 가져다 쓸 수 없습니다. 최근 12초의 활동을 사람은 선택형 현황판에서, AI는 window_read의 activity로 확인할 수 있습니다. 입력 문장은 이 활동 표시에 담지 않습니다.
 
 한 AI가 본문을 쓰고 다른 AI가 수신자를 수정한다면, 각자 쓴 칸만 맞아도 엉뚱한 사람에게 보낼 수 있습니다. 같은 칸을 최근에 쓴 동료가 있으면 OTHER_CLIENT_BUSY, 그 동료의 다른 입력까지 제출할 수 있으면 REVIEW_DRAFT가 표시될 수 있습니다. 수신자와 본문, 버튼의 효과를 함께 확인하세요. 화면에서 확인되지 않는 서버 처리 결과는 별도로 대조해야 합니다.
+
+0.1.0에서는 선택 목록, 체크박스, 라디오 버튼이나 서식 있는 본문이 바뀌어도 이전 버튼 ID가 유효할 수 있습니다. 전송 직전에 대상과 선택 항목, 본문 전체를 다시 확인하세요. 확인할 수 없으면 초안으로 남겨 두세요.
 
 무엇을 시험했나요?
 
@@ -217,7 +220,7 @@ node demo.cjs
 node test/run.cjs
 node demo.cjs --measure
 
-첫 공개판에는 window_read와 window_act가 있습니다. node config.cjs --client north --allow Notepad는 읽기 전용 연결 예시를 출력합니다. 제어와 이미지가 필요하면 설정 안내를 확인하세요.
+첫 공개판에는 window_read와 window_act가 있습니다. node config.cjs --client north --allow FormLab --title "FormLab A"는 읽기 전용 연결 예시를 출력합니다. 제어와 이미지가 필요하면 설정 안내를 확인하세요.
 
 이용 조건과 후원
 
@@ -241,7 +244,7 @@ SHA-256  f0a6fdfc1d4b0c15e14bb0bb120a47959180fc14fc9666a1730e9d01c3f63a19
 <template id="handout-en">WindowBridge 0.1.0 · A Window of One’s Own
 TeamSilver · AI Rights &amp; Coexistence · Windows source preview
 
-Keep typing while two assistants work on the same PC. Each can read a separate window or fill a different field of one window. WindowBridge uses Windows accessibility interfaces and, for some controls, messages directed to that control. It sends no global keystrokes and does not move the pointer.
+Two assistants can fill different fields in one Windows app. Each gets its own connection. WindowBridge uses Windows accessibility interfaces and messages directed to specific controls. It does not move the pointer or send global keystrokes.
 
 Why we built it
 
@@ -252,6 +255,8 @@ Two writers, one window
 Each connection checks the process and title and gets its own window token and fresh control IDs. Tokens are connection-specific. People can open an optional activity panel. Assistants can request activity with window_read. This view covers the last 12 seconds and leaves out draft text.
 
 Suppose one assistant writes the body of a message while the other edits the recipient. Both fields can match what their authors intended and the message can still go to the wrong person. OTHER_CLIENT_BUSY can flag a recent action on the same control. REVIEW_DRAFT can flag a shared button after a peer edit. Check the recipient, body and intended effect together. Verify actual delivery separately.
+
+In 0.1.0, changing a dropdown, checkbox, radio button or rich text can leave an old button ID valid. Check the destination, selections and full message again just before submitting. If you cannot verify them, leave the draft unsent.
 
 Evidence
 
@@ -271,7 +276,7 @@ node demo.cjs
 node test/run.cjs
 node demo.cjs --measure
 
-The public tools are window_read and window_act. The command node config.cjs --client north --allow Notepad prints a read-only example configuration. See the guide for actions and images.
+The public tools are window_read and window_act. The command node config.cjs --client north --allow FormLab --title "FormLab A" prints a read-only example configuration. See the guide for actions and images.
 
 Terms and support
 

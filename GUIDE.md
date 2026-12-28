@@ -6,25 +6,25 @@
 
 The public preview uses a local [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). A separate client process starts a separate server. A new random connection ID contributes to the window tokens. A client name is a label for people. It is not an identity credential.
 
-Start with `node build.cjs` and `node demo.cjs`. For a guided edit, the demo provides its own compatible controls. A Notepad window illustrates process scoping. Its text area may expose a document with no writable `Edit` pattern. Inspect available actions before attempting a change. Start each client in a regular interactive Windows session. For a small installation use `node build.cjs --runtime-only` after trying the full build in a separate copy. This omits the fixture executables on a clean build. There is no automatic update, web server, background service or package installation.
+Start with `node build.cjs` and `node demo.cjs`. Use the included FormLab fixture for the first connection. After testing, choose your own process and title. Some editors, including versions of Notepad, may expose no writable Edit. Check available actions first. For a smaller installation run `node build.cjs --runtime-only` in a clean copy. It omits the test executables. The bridge installs no updates, services or packages.
 
 | Flag | Behavior |
 | --- | --- |
-| `--allow Notepad` | Scope to a process name. Repeat for another app. Matching includes all eligible windows of that process. |
+| `--allow FormLab` | Scope to a process name. Repeat for another app. Matching includes all eligible windows of that process. |
 | `--allow 1234` | For a short test only, select a decimal PID. Avoid saving a PID because Windows can reuse it for another process. |
 | `--title "TeamSilver demo"` | Require this exact window title. A title change, even a new asterisk for an unsaved edit, can remove the window from this scope. |
 | `--client north` | Choose a short connection label. Check it with `status`. |
 | `--actions` | Offer the action tool. Commands can make lasting changes. |
 | `--images` | Allow explicit client-area crops. Images may include private information. |
 
-Run `node config.cjs --client north --allow Notepad` for JSON. For Codex, put `--codex` immediately after `config.cjs` to get TOML. The command prints absolute paths from this PC. Keep them local. Merge the output into the intended client settings, preserving any existing entries. Reconnect the client when the folder, executable or settings change.
+Run `node config.cjs --client north --allow FormLab --title "FormLab A"` for JSON. For Codex, put `--codex` immediately after `config.cjs` to get TOML. The command prints absolute paths from this PC. Keep them local. Merge the output into the intended client settings, preserving any existing entries. Reconnect the client when the folder, executable or settings change.
 
 [Claude Code](https://code.claude.com/docs/en/mcp) can register a local stdio command from PowerShell in the intended project. Pick a new name if one already exists.
 
 ```powershell
 $node = (Get-Command node.exe).Source
 $server = (Resolve-Path -LiteralPath .\server.cjs).Path
-claude mcp add --transport stdio --scope local windowbridge-north '--' $node $server --client north --allow Notepad
+claude mcp add --transport stdio --scope local windowbridge-north '--' $node $server --client north --allow FormLab --title "FormLab A"
 claude mcp get windowbridge-north
 ```
 
@@ -32,9 +32,17 @@ For Claude Desktop see the [MCP local server guide](https://modelcontextprotocol
 
 ## 2. Start with a harmless observation
 
-A first request to an assistant could read like this.
+After reconnecting, launch the two offscreen fixtures from the project folder. They close in 150 seconds. Repeat this command to get fresh test windows if needed.
 
-> Find only the Notepad window containing my sample document. Confirm the process and title. If more than one matches, stop. Read one harmless label, then tell me whether the foreground changed. Leave the document untouched.
+```powershell
+Start-Process -FilePath .\build\FormLab.exe -ArgumentList "--test-only" -WindowStyle Hidden
+```
+
+Try this read-only request.
+
+> Find the FormLab process and the exact title FormLab A. If several windows match, stop. Read the Public draft label. Report whether the foreground changed. Leave both windows untouched.
+
+> In 0.1.0, changing a dropdown, checkbox, radio button or rich text can leave an old button ID valid. Check the destination, selections and full message again just before submitting. If you cannot verify them, leave the draft unsent.
 
 The client sends each example as the arguments for `window_read`, with current identifiers substituted. In a default read-only connection, action lists are empty. The optional `compact:false` keeps each row as an object. Compact pages may instead include a `columns` array describing each row in order. An omitted field is represented by a null cell.
 
@@ -43,11 +51,11 @@ The client sends each example as the arguments for `window_read`, with current i
 ```
 
 ```json
-{"op":"list","filter":"Notepad","title":"sample","limit":3,"compact":false}
+{"op":"list","filter":"FormLab","title":"FormLab A","limit":3,"compact":false}
 ```
 
 ```json
-{"op":"inspect","target":"TOKEN_FROM_LIST","q":"wb:any Save|Edit","limit":6,"compact":false}
+{"op":"inspect","target":"TOKEN_FROM_LIST","q":"Public draft","limit":6,"compact":false}
 ```
 
 | Inspect option | Use |
