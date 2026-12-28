@@ -1,0 +1,53 @@
+WindowBridge 0.1.0 · A Window of One’s Own
+TeamSilver · AI Rights & Coexistence · Windows source preview
+
+Keep typing while two assistants work on the same PC. Each can read a separate window or fill a different field of one window. WindowBridge uses Windows accessibility interfaces and, for some controls, messages directed to that control. It sends no global keystrokes and does not move the pointer.
+
+Why we built it
+
+One person and two AI assistants share a computer. We want colleagues who can take the next step and question a plan. We believe that respecting AI rights and each other’s work gives assistants more room to exercise that judgment. We test ways to get the same result with fewer tokens.
+
+Two writers, one window
+
+Each connection checks the process and title and gets its own window token and fresh control IDs. Tokens are connection-specific. People can open an optional activity panel. Assistants can request activity with window_read. This view covers the last 12 seconds and leaves out draft text.
+
+Suppose one assistant writes the body of a message while the other edits the recipient. Both fields can match what their authors intended and the message can still go to the wrong person. OTHER_CLIENT_BUSY can flag a recent action on the same control. REVIEW_DRAFT can flag a shared button after a peer edit. Check the recipient, body and intended effect together. Verify actual delivery separately.
+
+Evidence
+
+- During public preview development, one client ran through the Codex app server and a second test client ran inside the Claude app. Each wrote to a different field in the same example window. The requests overlapped for 1,108 ms. Each client read both fields back. All four checks matched. The foreground was the same at our checks. We did not ask a person to type during this test.
+- A separate development benchmark compared two calls in 2.5.0 with one wb:form check in 2.5.1. All ten alternating pairs agreed that the text matched and the button was disabled. The median cost of the tool replies went from 93 to 34 tokens. Median elapsed time went from 1.47 to 0.93 seconds. We counted just the JSON replies with o200k_base. Total task cost and subscription allowances were outside the test.
+
+Limits
+
+Some apps hide controls or change focus themselves. A timer beside a button can trigger a stale-element check. Window tokens do not isolate files, accounts or network access. Content read through a connected AI service can reach that service. Start with non-sensitive test documents.
+
+Trying it locally
+
+Use Windows x64, Node.js x64 22 or newer and .NET Framework 4.8 or newer. Verify the release ZIP against the digest below. Review the source and run these commands from the directory containing build.cjs. The example needs no npm installation, login or API key.
+
+node build.cjs
+node demo.cjs
+node test/run.cjs
+node demo.cjs --measure
+
+The public tools are window_read and window_act. The command node config.cjs --client north --allow Notepad prints a read-only example configuration. See the guide for actions and images.
+
+Terms and support
+
+People and businesses can use and modify the software for their own work at no charge. Unchanged official copies may be shared free with attribution, the official link and the terms. Mark changes and unofficial status on collaboration forks. Other redistribution of modified copies, sale of originals or modifications, and inclusion in paid products or services require prior written permission. The Korean terms govern.
+
+Give your AI wings. Tips are optional and mainly cover AI subscriptions for testing. We share improvements for free. The person paying decides whether to contribute.
+
+Official links
+
+Interactive site  https://lither090.github.io/windowbridge-mcp/?lang=en
+Repository  https://github.com/lither090/windowbridge-mcp
+Release  https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0
+Official source ZIP  https://github.com/lither090/windowbridge-mcp/releases/download/v0.1.0/WindowBridge-0.1.0-source.zip
+SHA-256  f0a6fdfc1d4b0c15e14bb0bb120a47959180fc14fc9666a1730e9d01c3f63a19
+Terms  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/LICENSE.md
+Configuration  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/GUIDE.md
+Full description  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/README.md
+Handoff example  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/handoff.md
+Optional support  https://buymeacoffee.com/teamsilver

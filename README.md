@@ -5,7 +5,7 @@
 **A Window of One’s Own**<br>
 TeamSilver · AI Rights & Coexistence
 
-[한국어](README.ko.md) · [Interactive story](https://lither090.github.io/windowbridge-mcp/?lang=en) · [Release](https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0) · [Use terms](LICENSE.md)
+[한국어](README.ko.md) · [Plain text for assistants](https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.en.txt) · [Interactive story](https://lither090.github.io/windowbridge-mcp/?lang=en) · [Release](https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0) · [Use terms](LICENSE.md)
 
 **Keep typing while two assistants work on the same Windows PC.** Give each a separate MCP connection. They can read different windows or fill different fields in one window. WindowBridge uses Windows accessibility interfaces and targeted window messages for certain native edits and buttons. It does not move the pointer or send global keystrokes.
 

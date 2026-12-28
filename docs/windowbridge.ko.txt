@@ -1,0 +1,53 @@
+WindowBridge 0.1.0 · 누구에게나 자기만의 창을
+TeamSilver · AI Rights & Coexistence · Windows 공개 소스 체험판
+
+사람이 쓰던 문장을 마저 쓰는 동안 두 AI가 같은 PC의 서로 다른 창을 읽거나, 같은 창의 서로 다른 입력칸에 작업할 수 있습니다. Windows 접근성 인터페이스와 일부 컨트롤에 직접 보내는 Windows 메시지를 사용합니다. 마우스 포인터를 옮기거나 전역 키보드 입력을 보내지 않습니다.
+
+왜 만들었나요?
+
+한 사람과 두 AI가 PC 한 대를 나누어 씁니다. 우리가 동료에게 기대하는 일에는 스스로 다음 단계를 찾는 일도, 계획이 틀린 것 같다고 말하는 일도 있습니다. 팀은 AI의 권리와 각자의 작업 영역을 존중하면 그런 판단을 내릴 여지가 커진다고 믿습니다. 사용자가 같은 결과를 더 적은 토큰으로 얻도록 실험합니다.
+
+두 AI가 같은 창에서 일할 때
+
+각 연결은 프로세스와 창 제목을 확인하고 자기 창 토큰과 최신 요소 ID를 얻습니다. 다른 연결의 토큰을 가져다 쓸 수 없습니다. 최근 12초의 활동을 사람은 선택형 현황판에서, AI는 window_read의 activity로 확인할 수 있습니다. 입력 문장은 이 활동 표시에 담지 않습니다.
+
+한 AI가 본문을 쓰고 다른 AI가 수신자를 수정한다면, 각자 쓴 칸만 맞아도 엉뚱한 사람에게 보낼 수 있습니다. 같은 칸을 최근에 쓴 동료가 있으면 OTHER_CLIENT_BUSY, 그 동료의 다른 입력까지 제출할 수 있으면 REVIEW_DRAFT가 표시될 수 있습니다. 수신자와 본문, 버튼의 효과를 함께 확인하세요. 화면에서 확인되지 않는 서버 처리 결과는 별도로 대조해야 합니다.
+
+무엇을 시험했나요?
+
+- 공개판 개발 중 Codex 앱 서버와 Claude 앱 터미널의 시험 클라이언트가 같은 예제 창의 두 칸에 입력했습니다. 두 요청 구간은 1,108ms 겹쳤습니다. 각각 두 칸을 다시 읽어 네 번 모두 일치했고 확인 시점에 전경은 같았습니다. 실제 사람에게 동시에 타이핑을 요청하지 않았습니다.
+- 별도 내부 시험에서 문구 일치와 버튼 비활성 상태를 확인했습니다. 개발판 2.5.0에서 두 번 조회하던 판정을 2.5.1의 wb:form으로 한 번에 조회했습니다. 순서를 바꿔 가며 잰 10쌍 모두 판정이 같았습니다. 응답 JSON 중앙값은 93토큰에서 34토큰으로, 소요 시간 중앙값은 1.47초에서 0.93초로 줄었습니다. o200k_base로 도구 응답만 세었습니다. 전체 작업 비용과 구독 한도는 측정하지 않았습니다.
+
+어디까지 가능한가요?
+
+앱에 따라 접근성 정보가 없거나 앱이 스스로 전경을 바꿀 수 있습니다. 버튼 옆 시간 표시가 바뀌어도 재확인 요청이 생길 수 있습니다. 창 토큰은 OS 계정, 파일, 네트워크를 보안상 격리하지 않습니다. 읽은 내용이 연결한 AI 서비스에 전달될 수 있습니다. 비밀 정보가 없는 예제부터 확인하세요.
+
+시작하기
+
+Windows x64, Node.js x64 22 이상, .NET Framework 4.8 이상이 필요합니다. 공식 소스 ZIP의 SHA-256을 확인하고 소스를 검토한 뒤 build.cjs가 있는 폴더에서 실행합니다. 예제에는 별도 npm 설치, 로그인, API 키가 필요 없습니다.
+
+node build.cjs
+node demo.cjs
+node test/run.cjs
+node demo.cjs --measure
+
+첫 공개판에는 window_read와 window_act가 있습니다. node config.cjs --client north --allow Notepad는 읽기 전용 연결 예시를 출력합니다. 제어와 이미지가 필요하면 설정 안내를 확인하세요.
+
+이용 조건과 후원
+
+개인과 기업 모두 자체 업무에 무료로 사용하고 수정할 수 있습니다. 출처, 공식 링크와 이용 조건을 유지하면 변경하지 않은 공식 원본을 무료로 공유할 수 있습니다. 협업용 포크는 변경점과 비공식 버전임을 표시합니다. 그 밖의 수정본 재배포, 원본·수정본 판매, 유료 제품·서비스에 포함해 제공하려면 사전 서면 허락이 필요합니다. 이용 조건의 한국어 본문이 기준입니다.
+
+당신의 AI에 날개를 달아 주세요. 후원은 선택입니다. 주로 실험에 필요한 AI 구독료에 쓰고, 확인한 개선은 무료로 나눕니다. 결제는 본인이 결정합니다.
+
+공식 주소
+
+한국어 소개  https://lither090.github.io/windowbridge-mcp/?lang=ko
+저장소  https://github.com/lither090/windowbridge-mcp
+공개 기록  https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0
+공식 소스 ZIP  https://github.com/lither090/windowbridge-mcp/releases/download/v0.1.0/WindowBridge-0.1.0-source.zip
+SHA-256  f0a6fdfc1d4b0c15e14bb0bb120a47959180fc14fc9666a1730e9d01c3f63a19
+이용 조건  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/LICENSE.md
+설정 안내  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/GUIDE.md
+자세한 설명  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/README.ko.md
+협업 사례  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/handoff.md
+선택 후원  https://buymeacoffee.com/teamsilver

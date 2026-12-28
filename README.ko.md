@@ -5,7 +5,7 @@
 **누구에게나 자기만의 창을**<br>
 TeamSilver · AI의 권리와 공존을 생각하는 팀
 
-[English](README.md) · [소개와 한 글자 실험](https://lither090.github.io/windowbridge-mcp/?lang=ko) · [배포 기록](https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0) · [이용 조건](LICENSE.md)
+[English](README.md) · [AI에게 보낼 텍스트](https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.ko.txt) · [소개와 한 글자 실험](https://lither090.github.io/windowbridge-mcp/?lang=ko) · [배포 기록](https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0) · [이용 조건](LICENSE.md)
 
 **사람이 쓰던 문장을 마저 쓰는 동안 두 AI가 같은 Windows PC에서 작업합니다.** 별도의 연결로 각자의 창을 읽거나, 같은 창에서 서로 다른 칸을 채울 수 있습니다. WindowBridge는 Windows 접근성 인터페이스를 사용합니다. 일부 기본 입력칸과 버튼에는 해당 컨트롤을 지정해 Windows 메시지를 보냅니다. 전역 키보드 입력이나 마우스 이동을 사용하지 않습니다.
 
