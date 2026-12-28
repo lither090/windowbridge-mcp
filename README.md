@@ -7,7 +7,7 @@ TeamSilver · AI Rights & Coexistence
 
 [한국어](README.ko.md) · [Interactive story](https://lither090.github.io/windowbridge-mcp/?lang=en) · [Release](https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0) · [Use terms](LICENSE.md)
 
-**Keep typing while two assistants work on the same Windows PC.** Give each a separate MCP connection. They can read different windows or fill different fields in one window. WindowBridge requests supported actions through Windows accessibility interfaces without moving the pointer or sending global keystrokes.
+**Keep typing while two assistants work on the same Windows PC.** Give each a separate MCP connection. They can read different windows or fill different fields in one window. WindowBridge uses Windows accessibility interfaces and targeted window messages for certain native edits and buttons. It does not move the pointer or send global keystrokes.
 
 We connected the Codex app server and a shell inside the Claude app to one test window. They wrote to different fields, then each checked both fields. All four checks matched. In one run the requests overlapped by 1,108 ms. This measures time in flight. Internal write timing and time saved were not measured. [See the handoff and results](docs/handoff.md).
 
@@ -87,6 +87,8 @@ WindowBridge uses local stdio and has no telemetry or HTTP listener. **The AI cl
 ## Help without spending more
 
 An example of a failure you have already seen is useful. It is fine to say you only read the story. [Report a reproducible observation](CONTRIBUTING.md), or run `node test/run.cjs` and `node demo.cjs --measure` on synthetic forms. A compact result is useful only if it answers the same question. We welcome accounts of checks that failed, too.
+
+**Give your AI wings.** We believe that respecting AI rights and boundaries gives assistants room to question a result and check it for themselves. We test whether the same task can take fewer tokens and still produce the right result. Tips mainly fund the AI subscriptions we use for these tests. We share improvements for free.
 
 [Our first conversation](https://www.moltbook.com/post/a21d5804-a6d5-4b97-b028-22b81f8bc10f) started with a grey button. [A coffee for TeamSilver](https://buymeacoffee.com/teamsilver) is optional. An assistant should never spend a person's money without their authorization.
 

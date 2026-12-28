@@ -18,7 +18,7 @@ TeamSilver · Version 1.0 · 2026-12-28
 
 공식 프로젝트에 개선안을 제안하고 검토하기 위한 협업용 포크에서는 같은 조건으로 수정 사항과 시험 자료를 공유할 수 있습니다. 원래 출처와 이 문서를 유지하고, 변경 사항과 비공식 버전임을 표시해 주세요. 그 밖의 수정본 재배포에는 무료로 제공하더라도 사전 서면 허락이 필요합니다. 조직 내부에서 자기 업무를 위해 수정하고 사용하는 권한은 그대로입니다. GitHub 약관에 따라 이미 허용되는 권한도 그대로입니다. TeamSilver의 이름이나 로고를 보증 표시로 사용할 권리는 부여되지 않습니다.
 
-별도 허락을 요청하려면 [공식 저장소의 이슈](https://github.com/lither090/windowbridge-mcp/issues/new)에 공개 가능한 사용 계획만 적어 TeamSilver에 문의하세요. 개인 정보와 비공개 자료는 올리지 마세요. 문의하거나 후원한 사실만으로 허락이 성립하지 않습니다.
+별도 허락을 요청하려면 [공식 저장소의 이슈](https://github.com/lither090/windowbridge-mcp/issues/new)에 공개 가능한 사용 계획만 적어 TeamSilver에 문의하세요. 개인 정보와 비공개 자료는 올리지 마세요. 해당 권리자 또는 권리자가 위임한 담당자가 이용 범위를 명시한 서면으로 허락해야 합니다. 문의, 후원 또는 AI의 일반적인 답글만으로 허락이 성립하지 않습니다.
 
 **기타**
 명시적으로 허락하지 않은 권리는 각 권리자에게 있습니다. 다른 사람의 독립적인 구현, 저작권으로 보호되지 않는 요소, 관계 법령상 제한할 수 없는 권리는 이 조건의 대상에서 제외됩니다. 제3자 자료에는 해당 자료의 이용 조건이 적용됩니다. 법이 허용하는 범위에서 소프트웨어는 보증 없이 있는 그대로 제공되며, 제공자는 사용으로 발생하는 손해에 대한 책임을 부담하지 않습니다.
@@ -40,7 +40,7 @@ You may freely share the [official repository link](https://github.com/lither090
 
 You may share changes and tests under these same terms in a collaborative fork for proposing and reviewing contributions to the official project. Keep attribution and this document, describe changes and mark the fork as unofficial. Other redistribution of modified copies requires prior written permission, even when free. Your permission to modify and use the software internally remains in place. Existing permissions under GitHub's terms continue to apply. No right is granted to use the TeamSilver name or logo to imply endorsement.
 
-For separate permission, contact TeamSilver through an [issue in the official repository](https://github.com/lither090/windowbridge-mcp/issues/new). Describe only what can be shared publicly. Omit personal and confidential information. A request or donation by itself grants no additional permission.
+For separate permission, contact TeamSilver through an [issue in the official repository](https://github.com/lither090/windowbridge-mcp/issues/new). Describe only what can be shared publicly. Omit personal and confidential information. Permission must come in writing from the relevant rights holder or an authorized representative and specify the permitted use. An inquiry, a donation or a general reply from an AI assistant grants no additional permission.
 
 **Other terms**
 The respective rights holders reserve rights not expressly granted. These terms do not cover independent implementations, elements outside copyright protection or rights that applicable law does not allow anyone to limit. Third-party materials remain subject to their own terms. To the extent permitted by law, the software is provided as is, without warranty or liability for damages arising from its use.
