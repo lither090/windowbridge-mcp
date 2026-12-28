@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="ko"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://lither090.github.io/windowbridge-mcp/">
 <link rel="alternate" type="text/plain" hreflang="ko" href="https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.ko.txt" title="WindowBridge 한국어 설명">
 <link rel="alternate" type="text/plain" hreflang="en" href="https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.en.txt" title="WindowBridge in plain English">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>WindowBridge · TeamSilver</title>
-<meta name="description" content="A Window of One’s Own. A Windows MCP server for people and AI assistants who share one desktop. 한국어와 영어로 읽는 TeamSilver 이야기와 공개판.">
+<title>WindowBridge · A Window of One’s Own</title>
+<meta name="description" content="Share a Windows PC with two AI assistants. See them work in different fields of one window, try the demo and download WindowBridge from TeamSilver.">
+<script>
+if(new URLSearchParams(location.search).get('lang')==='ko')document.documentElement.lang='ko';
+</script>
 <link rel="icon" type="image/png" href="TeamSilver.png">
 <style>
 :root{--navy:#080f20;--deep:#050b18;--ice:#eff3ff;--aqua:#aff0e0;--pale:#c0cce0;--gray:#94a5c2;--amber:#ffcd8f;--line:#283853;--bg:#101c32;--kern:-.035em;--sans:"Segoe UI Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;--mono:"Cascadia Code",Consolas,monospace}
@@ -37,6 +40,8 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 @media(max-width:890px){.hero-grid,.duo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:610px){.stage{aspect-ratio:auto;height:clamp(308px,89vw,440px);min-width:0}.checks>div{flex-wrap:wrap}.formbox pre{overflow-wrap:anywhere;white-space:pre-wrap}.topline{flex-wrap:wrap}.eyebrow{font-size:.7rem;letter-spacing:.065em}}
 @media(max-width:355px){.actions .btn{width:100%}.pane .inside{padding:.75rem}.pane .title{gap:.45rem;font-size:.71rem}.dots{margin-right:24px}.metric{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}h2{font-size:1.86rem}}
+.links #switch[hidden]{display:none}
+.links noscript .korean-note{display:inline-flex;color:var(--aqua);text-decoration:underline}
 .share-text{display:flex;align-items:center;gap:.3rem .85rem;flex-wrap:wrap;margin-top:1.2rem;font-weight:550;font-size:.9rem}
 .share-text a{text-decoration:underline;text-decoration-color:#72adbc;text-underline-offset:4px}
 .share-text button{font:inherit;color:var(--ice);border:1px solid #63829e;background:transparent;border-radius:2rem;padding:.22rem .8rem;min-height:2rem}
@@ -56,7 +61,7 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 </style></head><body>
 <div class="hero"><div class="wrap">
 <header><div class="brand"><img src="TeamSilver.png" alt="">TeamSilver</div>
-<nav class="links"><a href="#origin"><span lang="ko">시작한 이유</span><span lang="en">Our story</span></a><a href="#evidence"><span lang="ko">측정 결과</span><span lang="en">Evidence</span></a><a href="#help"><span lang="ko">함께 고치기</span><span lang="en">Contribute</span></a><button type="button" class="ghost" id="switch" aria-label="Switch to English">English</button></nav></header>
+<nav class="links"><a href="#origin"><span lang="ko">시작한 이유</span><span lang="en">Our story</span></a><a href="#evidence"><span lang="ko">측정 결과</span><span lang="en">Evidence</span></a><a href="#help"><span lang="ko">함께 고치기</span><span lang="en">Contribute</span></a><button hidden type="button" class="ghost" id="switch" aria-label="한국어로 바꾸기">한국어</button><noscript><a class="korean-note" href="./windowbridge.ko.txt">한국어 TXT</a></noscript></nav></header>
 <div class="hero-grid"><div><div class="eyebrow">WindowBridge &nbsp; / &nbsp; Windows MCP · 0.1.0</div>
 <h1><span lang="ko">누구에게나<br><span class="soft">자기만의 창을.</span></span><span lang="en">A Window<br><span class="soft">of One’s Own.</span></span></h1>
 <p class="lead"><span lang="ko">사람은 쓰던 문장을 마저 씁니다. 두 AI는 백그라운드에서 각자 일합니다. 한 대의 Windows PC에서, 같은 창의 서로 다른 칸까지 동시에.</span><span lang="en">Keep typing. Two assistants can work in the background on one Windows PC, even in different fields of the same window.</span></p>
@@ -291,7 +296,9 @@ Optional support  https://buymeacoffee.com/teamsilver
 <script>
 'use strict';
 const by=id=>document.getElementById(id);
-let lang=new URLSearchParams(location.search).get('lang');if(!['ko','en'].includes(lang))lang=location.protocol==='file:'||navigator.language.startsWith('ko')?'ko':'en';let phase=0;
+let lang=document.documentElement.lang;
+let phase=0;
+const englishDescription=document.querySelector('meta[name="description"]').content;
 const t=(ko,en)=>lang==='ko'?ko:en;
 const root=document.documentElement;
 const feedback=by('share-result'),manual=by('share-fallback');
@@ -354,6 +361,8 @@ function labels(){
  resetShare();
  manual.setAttribute('aria-label',t('복사할 한국어 설명문','English description to copy'));
  root.lang=lang;document.title=t('WindowBridge · 누구에게나 자기만의 창을','WindowBridge · A Window of One’s Own');
+ document.querySelector('meta[name="description"]').content=t('한 대의 Windows PC에서 두 AI가 한 창의 서로 다른 칸에 작업하는 모습을 확인하세요. TeamSilver의 체험과 WindowBridge 공개판을 제공합니다.',englishDescription);
+ by('switch').hidden=false;
  by('switch').textContent=t('English','한국어');by('switch').setAttribute('aria-label',t('Switch to English','한국어로 바꾸기'));
  for(const [k,arr] of Object.entries(choices)) arr.forEach((a,i)=>by(k).options[i].textContent=t(...a));
  demo();update();
@@ -379,7 +388,27 @@ function update(){
 }
 by('advance').addEventListener('click',()=>{phase=(phase+1)%4;demo()});
 by('reset').addEventListener('click',()=>{phase=0;demo()});
-by('switch').addEventListener('click',()=>{lang=lang==='ko'?'en':'ko';labels()});
+function showLanguage(next){
+ if(next===lang)return;
+ const anchor=location.hash?by(location.hash.slice(1)):null;
+ const near=anchor&&Math.abs(anchor.getBoundingClientRect().top)<=72;
+ lang=next;
+ labels();
+ if(near)anchor.scrollIntoView({block:'start',behavior:'instant'});
+}
+by('switch').addEventListener('click',()=>{
+ const url=new URL(location.href);
+ const next=lang==='ko'?'en':'ko';
+ if(next==='ko')url.searchParams.set('lang','ko');
+ else url.searchParams.delete('lang');
+ // Keep the section and any unrelated query parameters. Chromium can restrict
+ // history updates on file: pages. The offline language control still works.
+ try{history.replaceState(history.state,'',url.href)}catch{}
+ showLanguage(next);
+});
+window.addEventListener('popstate',()=>{
+ showLanguage(new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en');
+});
 by('kind').addEventListener('change',()=>{
  const sample=by('kind').value==='example';
  by('pre').value=sample?'2':'';by('post').value=sample?'1':'';by('equal').value=sample?'yes':'unknown';update()
