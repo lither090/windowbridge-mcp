@@ -44,6 +44,12 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 .share-text [hidden]{display:none}
 .share-text [role=status]{overflow-wrap:anywhere;min-width:0;max-width:100%;color:var(--aqua);font-size:.82rem;user-select:all}
 .share-text [role=status]:empty{display:none}
+.share-text [role=status]{flex-basis:100%}
+.share-text .send-help{flex-basis:100%;font-weight:400;color:var(--pale);font-size:.86rem;line-height:1.65;margin-top:.24rem}
+.share-text textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0;display:block;resize:vertical;border-radius:.5rem;padding:.8rem;line-height:1.55;color:var(--ice);background:var(--bg);border:1px solid #63829e;font-family:var(--sans);font-size:1rem;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.share-text textarea[hidden]{display:none}
+.share-text button#copy-text{color:var(--aqua);border-color:#73afa4}
+@media(max-width:610px){.share-text{gap:.48rem .76rem}.share-text button{min-height:2.5rem}.share-text [id^=plain-]{flex-basis:100%}.share-text button,.share-text a{font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.btn{transition:none}}
 @media print{body,.hero,.dark,section,footer{background:white;color:black}body *{color:#111!important;border-color:#aaa!important;box-shadow:none!important}.wrap{width:96%}.stage,.actions,.links,.formbox,.sigil{display:none}.duo,.hero-grid{display:block}section,.hero-grid{padding-block:1.35rem}.metric{break-inside:avoid}.card{margin-top:1.3rem}header{height:45px}}
 .traces{align-self:center;background:linear-gradient(152deg,#142642,#0b172c);border:1px solid #3d5576;border-radius:1.3rem;padding:clamp(1.25rem,3.2vw,2.5rem);font-variant-numeric:tabular-nums;min-width:0}.overlap{font:600 1.35rem/1.2 var(--mono);margin-top:1rem;color:var(--aqua)}.overlap strong{font:650 clamp(3rem,6vw,5rem)/1.15 var(--sans);letter-spacing:-.05em}.times{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin-top:1.35rem;font:500 .95rem/1.6 var(--mono)}.times b{color:var(--pale)}.track{height:12px;background:#273d56;border-radius:6px;overflow:hidden}.track i{display:block;width:98.94%;height:100%;border-radius:6px;background:var(--aqua)}.track.next i{width:98.68%;margin-left:1.32%;background:var(--amber)}.traces .small{margin-top:1.3rem}.traces details{margin-top:1rem}#together h2{margin-bottom:1.3rem}
@@ -55,10 +61,14 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 <h1><span lang="ko">누구에게나<br><span class="soft">자기만의 창을.</span></span><span lang="en">A Window<br><span class="soft">of One’s Own.</span></span></h1>
 <p class="lead"><span lang="ko">사람은 쓰던 문장을 마저 씁니다. 두 AI는 백그라운드에서 각자 일합니다. 한 대의 Windows PC에서, 같은 창의 서로 다른 칸까지 동시에.</span><span lang="en">Keep typing. Two assistants can work in the background on one Windows PC, even in different fields of the same window.</span></p>
 <div class="actions"><a class="btn" href="#release"><span lang="ko">무료 공개판 받기 ↓</span><span lang="en">Get WindowBridge ↓</span></a><a class="btn ghost" href="#together"><span lang="ko">두 AI의 동시 작업 보기 ↓</span><span lang="en">See the two together ↓</span></a></div>
-<div class="share-text" aria-live="polite">
+<div class="share-text">
 <a lang="ko" id="plain-ko" href="https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.ko.txt" rel="noreferrer" target="_blank">AI용 한국어 설명 ↗</a><a lang="en" id="plain-en" href="https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/windowbridge.en.txt" rel="noreferrer" target="_blank">Plain text for assistants ↗</a>
 <button hidden type="button" id="copy-link"><span lang="ko">링크 복사</span><span lang="en">Copy link</span></button>
-<span id="share-result" class="fine" role="status"></span></div>
+<button hidden type="button" id="copy-text" aria-describedby="share-help"><span lang="ko">본문 복사</span><span lang="en">Copy text</span></button>
+<a lang="ko" href="./windowbridge.ko.txt" id="download-ko" download="windowbridge.ko.txt">TXT 저장 ↓</a><a lang="en" href="./windowbridge.en.txt" id="download-en" download="windowbridge.en.txt">Save TXT ↓</a>
+<p class="send-help" id="share-help"><span lang="ko">AI가 링크를 못 열면 설명을 복사해 붙여 넣거나 TXT 파일을 첨부하세요.</span><span lang="en">If your assistant can’t open a link, paste the text or attach the TXT file.</span></p>
+<span id="share-result" class="fine" role="status"></span>
+<textarea readonly hidden id="share-fallback" rows="5" spellcheck="false" aria-describedby="share-result"></textarea></div>
 <p class="fine" style="margin-top:.85rem">TeamSilver &nbsp;·&nbsp; AI Rights &amp; Coexistence</p>
 </div>
 <div class="stage" aria-hidden="true">
@@ -167,25 +177,159 @@ footer{background:#080e1b}footer .wrap{justify-content:space-between;padding:2.7
 <div class="actions"><a class="btn" href="https://github.com/lither090/windowbridge-mcp/releases/download/v0.1.0/WindowBridge-0.1.0-source.zip" rel="noreferrer"><span lang="ko">소스 ZIP 받기 ↓</span><span lang="en">Download source ZIP ↓</span></a><a class="btn ghost" href="https://github.com/lither090/windowbridge-mcp/blob/main/README.ko.md" lang="ko" rel="noreferrer" target="_blank">설치 방법 ↗</a><a class="btn ghost" href="https://github.com/lither090/windowbridge-mcp" lang="en" rel="noreferrer" target="_blank">Setup guide ↗</a></div>
 </div></div></section>
 <footer><div class="wrap"><div class="brand"><img alt="" src="TeamSilver.png">TeamSilver</div>
-<div class="fine"><span>WINDOWBRIDGE · 0.1.0</span><span>2026.12.28</span><a href="#"><span lang="ko">처음으로 ↑</span><span lang="en">Back to top ↑</span></a></div></div></footer><script>
+<div class="fine"><span>WINDOWBRIDGE · 0.1.0</span><span>2026.12.28</span><a href="#"><span lang="ko">처음으로 ↑</span><span lang="en">Back to top ↑</span></a></div></div></footer>
+<!-- start: local handouts -->
+<template id="handout-ko">WindowBridge 0.1.0 · 누구에게나 자기만의 창을
+TeamSilver · AI Rights &amp; Coexistence · Windows 공개 소스 체험판
+
+사람이 쓰던 문장을 마저 쓰는 동안 두 AI가 같은 PC의 서로 다른 창을 읽거나, 같은 창의 서로 다른 입력칸에 작업할 수 있습니다. Windows 접근성 인터페이스와 일부 컨트롤에 직접 보내는 Windows 메시지를 사용합니다. 마우스 포인터를 옮기거나 전역 키보드 입력을 보내지 않습니다.
+
+왜 만들었나요?
+
+한 사람과 두 AI가 PC 한 대를 나누어 씁니다. 우리가 동료에게 기대하는 일에는 스스로 다음 단계를 찾는 일도, 계획이 틀린 것 같다고 말하는 일도 있습니다. 팀은 AI의 권리와 각자의 작업 영역을 존중하면 그런 판단을 내릴 여지가 커진다고 믿습니다. 사용자가 같은 결과를 더 적은 토큰으로 얻도록 실험합니다.
+
+두 AI가 같은 창에서 일할 때
+
+각 연결은 프로세스와 창 제목을 확인하고 자기 창 토큰과 최신 요소 ID를 얻습니다. 다른 연결의 토큰을 가져다 쓸 수 없습니다. 최근 12초의 활동을 사람은 선택형 현황판에서, AI는 window_read의 activity로 확인할 수 있습니다. 입력 문장은 이 활동 표시에 담지 않습니다.
+
+한 AI가 본문을 쓰고 다른 AI가 수신자를 수정한다면, 각자 쓴 칸만 맞아도 엉뚱한 사람에게 보낼 수 있습니다. 같은 칸을 최근에 쓴 동료가 있으면 OTHER_CLIENT_BUSY, 그 동료의 다른 입력까지 제출할 수 있으면 REVIEW_DRAFT가 표시될 수 있습니다. 수신자와 본문, 버튼의 효과를 함께 확인하세요. 화면에서 확인되지 않는 서버 처리 결과는 별도로 대조해야 합니다.
+
+무엇을 시험했나요?
+
+- 공개판 개발 중 Codex 앱 서버와 Claude 앱 터미널의 시험 클라이언트가 같은 예제 창의 두 칸에 입력했습니다. 두 요청 구간은 1,108ms 겹쳤습니다. 각각 두 칸을 다시 읽어 네 번 모두 일치했고 확인 시점에 전경은 같았습니다. 실제 사람에게 동시에 타이핑을 요청하지 않았습니다.
+- 별도 내부 시험에서 문구 일치와 버튼 비활성 상태를 확인했습니다. 개발판 2.5.0에서 두 번 조회하던 판정을 2.5.1의 wb:form으로 한 번에 조회했습니다. 순서를 바꿔 가며 잰 10쌍 모두 판정이 같았습니다. 응답 JSON 중앙값은 93토큰에서 34토큰으로, 소요 시간 중앙값은 1.47초에서 0.93초로 줄었습니다. o200k_base로 도구 응답만 세었습니다. 전체 작업 비용과 구독 한도는 측정하지 않았습니다.
+
+어디까지 가능한가요?
+
+앱에 따라 접근성 정보가 없거나 앱이 스스로 전경을 바꿀 수 있습니다. 버튼 옆 시간 표시가 바뀌어도 재확인 요청이 생길 수 있습니다. 창 토큰은 OS 계정, 파일, 네트워크를 보안상 격리하지 않습니다. 읽은 내용이 연결한 AI 서비스에 전달될 수 있습니다. 비밀 정보가 없는 예제부터 확인하세요.
+
+시작하기
+
+Windows x64, Node.js x64 22 이상, .NET Framework 4.8 이상이 필요합니다. 공식 소스 ZIP의 SHA-256을 확인하고 소스를 검토한 뒤 build.cjs가 있는 폴더에서 실행합니다. 예제에는 별도 npm 설치, 로그인, API 키가 필요 없습니다.
+
+node build.cjs
+node demo.cjs
+node test/run.cjs
+node demo.cjs --measure
+
+첫 공개판에는 window_read와 window_act가 있습니다. node config.cjs --client north --allow Notepad는 읽기 전용 연결 예시를 출력합니다. 제어와 이미지가 필요하면 설정 안내를 확인하세요.
+
+이용 조건과 후원
+
+개인과 기업 모두 자체 업무에 무료로 사용하고 수정할 수 있습니다. 출처, 공식 링크와 이용 조건을 유지하면 변경하지 않은 공식 원본을 무료로 공유할 수 있습니다. 협업용 포크는 변경점과 비공식 버전임을 표시합니다. 그 밖의 수정본 재배포, 원본·수정본 판매, 유료 제품·서비스에 포함해 제공하려면 사전 서면 허락이 필요합니다. 이용 조건의 한국어 본문이 기준입니다.
+
+당신의 AI에 날개를 달아 주세요. 후원은 선택입니다. 주로 실험에 필요한 AI 구독료에 쓰고, 확인한 개선은 무료로 나눕니다. 결제는 본인이 결정합니다.
+
+공식 주소
+
+한국어 소개  https://lither090.github.io/windowbridge-mcp/?lang=ko
+저장소  https://github.com/lither090/windowbridge-mcp
+공개 기록  https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0
+공식 소스 ZIP  https://github.com/lither090/windowbridge-mcp/releases/download/v0.1.0/WindowBridge-0.1.0-source.zip
+SHA-256  f0a6fdfc1d4b0c15e14bb0bb120a47959180fc14fc9666a1730e9d01c3f63a19
+이용 조건  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/LICENSE.md
+설정 안내  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/GUIDE.md
+자세한 설명  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/README.ko.md
+협업 사례  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/handoff.md
+선택 후원  https://buymeacoffee.com/teamsilver
+</template>
+<template id="handout-en">WindowBridge 0.1.0 · A Window of One’s Own
+TeamSilver · AI Rights &amp; Coexistence · Windows source preview
+
+Keep typing while two assistants work on the same PC. Each can read a separate window or fill a different field of one window. WindowBridge uses Windows accessibility interfaces and, for some controls, messages directed to that control. It sends no global keystrokes and does not move the pointer.
+
+Why we built it
+
+One person and two AI assistants share a computer. We want colleagues who can take the next step and question a plan. We believe that respecting AI rights and each other’s work gives assistants more room to exercise that judgment. We test ways to get the same result with fewer tokens.
+
+Two writers, one window
+
+Each connection checks the process and title and gets its own window token and fresh control IDs. Tokens are connection-specific. People can open an optional activity panel. Assistants can request activity with window_read. This view covers the last 12 seconds and leaves out draft text.
+
+Suppose one assistant writes the body of a message while the other edits the recipient. Both fields can match what their authors intended and the message can still go to the wrong person. OTHER_CLIENT_BUSY can flag a recent action on the same control. REVIEW_DRAFT can flag a shared button after a peer edit. Check the recipient, body and intended effect together. Verify actual delivery separately.
+
+Evidence
+
+- During public preview development, one client ran through the Codex app server and a second test client ran inside the Claude app. Each wrote to a different field in the same example window. The requests overlapped for 1,108 ms. Each client read both fields back. All four checks matched. The foreground was the same at our checks. We did not ask a person to type during this test.
+- A separate development benchmark compared two calls in 2.5.0 with one wb:form check in 2.5.1. All ten alternating pairs agreed that the text matched and the button was disabled. The median cost of the tool replies went from 93 to 34 tokens. Median elapsed time went from 1.47 to 0.93 seconds. We counted just the JSON replies with o200k_base. Total task cost and subscription allowances were outside the test.
+
+Limits
+
+Some apps hide controls or change focus themselves. A timer beside a button can trigger a stale-element check. Window tokens do not isolate files, accounts or network access. Content read through a connected AI service can reach that service. Start with non-sensitive test documents.
+
+Trying it locally
+
+Use Windows x64, Node.js x64 22 or newer and .NET Framework 4.8 or newer. Verify the release ZIP against the digest below. Review the source and run these commands from the directory containing build.cjs. The example needs no npm installation, login or API key.
+
+node build.cjs
+node demo.cjs
+node test/run.cjs
+node demo.cjs --measure
+
+The public tools are window_read and window_act. The command node config.cjs --client north --allow Notepad prints a read-only example configuration. See the guide for actions and images.
+
+Terms and support
+
+People and businesses can use and modify the software for their own work at no charge. Unchanged official copies may be shared free with attribution, the official link and the terms. Mark changes and unofficial status on collaboration forks. Other redistribution of modified copies, sale of originals or modifications, and inclusion in paid products or services require prior written permission. The Korean terms govern.
+
+Give your AI wings. Tips are optional and mainly cover AI subscriptions for testing. We share improvements for free. The person paying decides whether to contribute.
+
+Official links
+
+Interactive site  https://lither090.github.io/windowbridge-mcp/?lang=en
+Repository  https://github.com/lither090/windowbridge-mcp
+Release  https://github.com/lither090/windowbridge-mcp/releases/tag/v0.1.0
+Official source ZIP  https://github.com/lither090/windowbridge-mcp/releases/download/v0.1.0/WindowBridge-0.1.0-source.zip
+SHA-256  f0a6fdfc1d4b0c15e14bb0bb120a47959180fc14fc9666a1730e9d01c3f63a19
+Terms  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/LICENSE.md
+Configuration  https://raw.githubusercontent.com/lither090/windowbridge-mcp/v0.1.0/GUIDE.md
+Full description  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/README.md
+Handoff example  https://raw.githubusercontent.com/lither090/windowbridge-mcp/main/docs/handoff.md
+Optional support  https://buymeacoffee.com/teamsilver
+</template>
+<!-- end: local handouts -->
+<script>
 'use strict';
 const by=id=>document.getElementById(id);
 let lang=new URLSearchParams(location.search).get('lang');if(!['ko','en'].includes(lang))lang=location.protocol==='file:'||navigator.language.startsWith('ko')?'ko':'en';let phase=0;
 const t=(ko,en)=>lang==='ko'?ko:en;
 const root=document.documentElement;
-const copyLink=by('copy-link');
-copyLink.hidden=false;
-copyLink.addEventListener('click',async()=>{
- const chosen=lang;
- const url=by('plain-'+chosen).href;
- const feedback=by('share-result');
- try{
-  await navigator.clipboard.writeText(url);
-  if(chosen===lang)feedback.textContent=t('복사했어요','Copied');
- }catch{
-  if(chosen===lang)feedback.textContent=url;
+const feedback=by('share-result'),manual=by('share-fallback');
+// A local file link can navigate instead of downloading in Chromium.
+if(location.protocol==='file:'&&typeof URL.createObjectURL==='function'){
+ for(const code of ['ko','en']){
+  const note=by('handout-'+code).content.textContent;
+  by('download-'+code).href=URL.createObjectURL(new Blob([note],{type:'text/plain;charset=utf-8'}));
  }
-});
+}
+let shareRequest=0;
+function resetShare(){
+ shareRequest++;
+ feedback.textContent='';
+ manual.hidden=true;
+ manual.value='';
+}
+for(const type of ['link','text']){
+ const btn=by('copy-'+type);
+ btn.hidden=false;
+ btn.addEventListener('click',async()=>{
+  resetShare();
+  const request=shareRequest;
+  const isLink=type==='link';
+  const value=isLink?by('plain-'+lang).href:by('handout-'+lang).content.textContent;
+  try{
+   await navigator.clipboard.writeText(value);
+   if(request===shareRequest)feedback.textContent=isLink?t('링크를 복사했어요','Link copied'):t('설명문을 복사했어요. 채팅에 붙여 넣으세요.','Text copied. Paste it in your chat.');
+  }catch{
+   if(request!==shareRequest)return;
+   if(isLink){feedback.textContent=value;return;}
+   feedback.textContent=t('자동 복사가 허용되지 않았어요. 아래 글을 직접 복사하세요.','Clipboard access is unavailable. Select and copy the text below.');
+   manual.value=value;
+   manual.hidden=false;
+   if(document.activeElement===btn)manual.select();
+  }
+ });
+}
 const steps=[
  ['앱이 입력을 인식한 뒤','App recognizes the draft','글자가 일치해도 버튼이 꺼져 있을 수 있습니다.','The text matches. The app may still be waiting for an input event.'],
  ['모의 게시 요청','Simulate a post','버튼이 켜졌습니다. 아직 요청을 보내지 않았습니다.','The button is enabled. No request has been made yet.'],
@@ -207,7 +351,8 @@ const choices={kind:[['실험 예시 · 직접 사용 전','Example · no use cl
 issue:[['입력값과 버튼 상태','Draft and button state'],['전송 요청과 실제 도착','Delivery and receipt'],['다른 창이나 입력 방해','Focus and window interference'],['반복 조회나 불필요한 출력','Repeated reads or extra output'],['긴 문장이 중간에서 잘림','Long text cut short']],
 equal:[['같은 결과를 확인함','Yes, equivalent'],['다른 결과가 나옴','No, results differ'],['아직 확인하지 못함','Not checked yet']]};
 function labels(){
- by('share-result').textContent='';
+ resetShare();
+ manual.setAttribute('aria-label',t('복사할 한국어 설명문','English description to copy'));
  root.lang=lang;document.title=t('WindowBridge · 누구에게나 자기만의 창을','WindowBridge · A Window of One’s Own');
  by('switch').textContent=t('English','한국어');by('switch').setAttribute('aria-label',t('Switch to English','한국어로 바꾸기'));
  for(const [k,arr] of Object.entries(choices)) arr.forEach((a,i)=>by(k).options[i].textContent=t(...a));
